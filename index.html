@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPIT Al Faraby</title>
+  <style>
+    body {font-family: Arial; margin:0; background:linear-gradient(#0f172a,#1e3a8a); color:#111}
+    header {background:#0f172a; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center}
+    header img {height:60px}
+    nav a {color:white; margin:0 10px; text-decoration:none}
+    section {padding:40px; background:white; margin:20px; border-radius:12px}
+    h2,h3 {color:#1e3a8a}
+    .hero {text-align:center; background:linear-gradient(#1e3a8a,#2563eb); color:white}
+    .card {background:white; padding:15px; margin:10px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+    .grid {display:flex; gap:10px; flex-wrap:wrap}
+    .gallery img {width:30%; border-radius:10px}
+    footer {background:#0f172a; color:white; text-align:center; padding:15px}
+    input, button {padding:10px; width:100%; margin-top:10px}
+    button {background:#2563eb; color:white; border:none; border-radius:8px}
+    .wa {display:inline-block; margin-top:10px; background:#25D366; color:white; padding:10px; text-decoration:none; border-radius:8px}
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="logo.png" alt="Logo">
+    <h2>LPIT Al Faraby</h2>
+  </div>
+  <nav>
+    <a href="#">Beranda</a>
+    <a href="#program">Program</a>
+    <a href="#kegiatan">Kegiatan</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#ppdb">PPDB</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Selamat Datang di Website Resmi</h2>
+  <p>Mencetak Generasi Islami, Berakhlak & Berprestasi</p>
+</section>
+
+<section id="program">
+  <h3>Program Unggulan</h3>
+  <div class="grid">
+    <div class="card">Tahfidz Al-Qur'an</div>
+    <div class="card">Coding & AI</div>
+    <div class="card">Bahasa Inggris</div>
+  </div>
+</section>
+
+<section id="kegiatan">
+  <h3>Kegiatan</h3>
+  <ul>
+    <li>Lomba Layang-Layang Hardiknas</li>
+    <li>Pondok Ramadhan</li>
+    <li>Halal Bihalal</li>
+  </ul>
+</section>
+
+<section id="galeri">
+  <h3>Galeri Kegiatan</h3>
+  <div class="gallery">
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+  </div>
+</section>
+
+<section id="ppdb">
+  <h3>Pendaftaran PPDB</h3>
+  <div class="card">
+    <input id="nama" placeholder="Nama Lengkap">
+    <input id="ttl" placeholder="Tempat, Tanggal Lahir">
+    <input id="ortu" placeholder="Nama Orang Tua">
+    <input id="hp" placeholder="No HP">
+    <button onclick="kirimWA()">Kirim Data</button>
+    <a id="waLink" class="wa" target="_blank">Kirim via WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 LPIT Al Faraby - Turen, Malang</p>
+</footer>
+
+<script>
+function kirimWA(){
+  var nama = document.getElementById('nama').value;
+  var ttl = document.getElementById('ttl').value;
+  var ortu = document.getElementById('ortu').value;
+  var hp = document.getElementById('hp').value;
+
+  var pesan = `Pendaftaran Siswa Baru LPIT Al Faraby:%0A\nNama: ${nama}%0ATTL: ${ttl}%0AOrang Tua: ${ortu}%0ANo HP: ${hp}`;
+
+  var nomor = '6285850616401';
+  var link = `https://wa.me/${nomor}?text=${pesan}`;
+
+  document.getElementById('waLink').href = link;
+  alert('Klik tombol WhatsApp untuk kirim data');
+}
+</script>
+
+</body>
+</html>
